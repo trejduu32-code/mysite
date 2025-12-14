@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+    <title>Seasonal URL Shorteners by ExploitZ3r0</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Season-specific variables */
+        :root {
+            --season-name: 'Christmas';
+            --primary-color: #dc2626;
+            --secondary-color: #16a34a;
+            --bg-gradient-start: #0a2e1a;
+            --bg-gradient-mid: #1a0f0f;
+            --bg-gradient-end: #0f1a2e;
+            --tree-color: #0a7e3a;
+            --tree-color-2: #0b8c42;
+            --tree-color-3: #0c9a4a;
+            --accent-color: #ff0000;
+            --snowflake-color: #ffffff;
+            --ornament-colors: #FF0000, #FFD700, #0000FF, #00FF00, #FF00FF, #00FFFF;
+            --season-icon: '🎄';
+            --header-gradient: linear-gradient(45deg, #ff0000, #00ff00, #0000ff, #ffff00);
+        }
+        
+        /* Winter Theme (Christmas) */
+        .season-winter {
+            --season-name: 'Christmas';
+            --primary-color: #dc2626;
+            --secondary-color: #16a34a;
+            --bg-gradient-start: #0a2e1a;
+            --bg-gradient-mid: #1a0f0f;
+            --bg-gradient-end: #0f1a2e;
+            --tree-color: #0a7e3a;
+            --tree-color-2: #0b8c42;
+            --tree-color-3: #0c9a4a;
+            --accent-color: #ff0000;
+            --snowflake-color: #ffffff;
+            --ornament-colors: #FF0000, #FFD700, #0000FF, #00FF00, #FF00FF, #00FFFF;
+            --season-icon: '🎄';
+            --header-gradient: linear-gradient(45deg, #ff0000, #00ff00, #0000ff, #ffff00);
+        }
+        
+        /* Spring Theme */
+        .season-spring {
+            --season-name: 'Spring';
+            --primary-color: #ec4899;
+            --secondary-color: #22d3ee;
+            --bg-gradient-start: #fefce8;
+            --bg-gradient-mid: #f0f9ff;
+            --bg-gradient-end: #fefce8;
+            --tree-color: #84cc16;
+            --tree-color-2: #65a30d;
+            --tree-color-3: #4d7c0f;
+            --accent-color: #ec4899;
+            --snowflake-color: #fef3c7;
+            --ornament-colors: #ec4899, #fbbf24, #22d3ee, #84cc16, #a855f7, #f97316;
+            --season-icon: '🌸';
+            --header-gradient: linear-gradient(45deg, #ec4899, #fbbf24, #22d3ee, #84cc16);
+        }
+        
+        /* Summer Theme */
+        .season-summer {
+            --season-name: 'Summer';
+            --primary-color: #f59e0b;
+            --secondary-color: #3b82f6;
+            --bg-gradient-start: #fef3c7;
+            --bg-gradient-mid: #dbeafe;
+            --bg-gradient-end: #f0f9ff;
+            --tree-color: #10b981;
+            --tree-color-2: #059669;
+            --tree-color-3: #047857;
+            --accent-color: #f59e0b;
+            --snowflake-color: #93c5fd;
+            --ornament-colors: #f59e0b, #3b82f6, #ef4444, #10b981, #8b5cf6, #f97316;
+            --season-icon: '☀️';
+            --header-gradient: linear-gradient(45deg, #f59e0b, #3b82f6, #ef4444, #10b981);
+        }
+        
+        /* Autumn Theme */
+        .season-autumn {
+            --season-name: 'Autumn';
+            --primary-color: #ea580c;
+            --secondary-color: #ca8a04;
+            --bg-gradient-start: #7c2d12;
+            --bg-gradient-mid: #431407;
+            --bg-gradient-end: #78350f;
+            --tree-color: #92400e;
+            --tree-color-2: #854d0e;
+            --tree-color-3: #713f12;
+            --accent-color: #ea580c;
+            --snowflake-color: #fbbf24;
+            --ornament-colors: #ea580c, #ca8a04, #dc2626, #92400e, #a16207, #b45309;
+            --season-icon: '🍂';
+            --header-gradient: linear-gradient(45deg, #ea580c, #ca8a04, #dc2626, #92400e);
+        }
+        
+        /* Base animations */
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+        
+        @keyframes snow {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes blossom {
+            0% {
+                transform: translateY(-10px) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(180deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes leaf-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) translateX(50px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sunbeam {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+                background: #fbbf24;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(180deg);
+                opacity: 0;
+                background: #f59e0b;
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-15px) rotate(-2deg);
+            }
+            66% {
+                transform: translateY(-8px) rotate(2deg);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        @keylights {
+            0%, 100% { opacity: 0.3; }
+            25% { opacity: 1; }
+            50% { opacity: 0.6; }
+            75% { opacity: 0.8; }
+        }
+        
+        .animated-bg {
+            background: linear-gradient(-45deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end), var(--bg-gradient-mid), var(--bg-gradient-start));
+            background-size: 400% 400%;
+            animation: gradient 25s ease infinite;
+            min-height: 100vh;
+            width: 100%;
+            transition: background 1.5s ease;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .link-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            background: linear-gradient(to bottom right, color-mix(in srgb, var(--primary-color) 30%, transparent), color-mix(in srgb, var(--secondary-color) 30%, transparent));
+        }
+        
+        .link-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+            box-shadow: 0 25px 50px color-mix(in srgb, var(--primary-color) 40%, transparent), 
+                        0 0 40px rgba(255, 255, 255, 0.3),
+                        0 0 60px color-mix(in srgb, var(--secondary-color) 20%, transparent);
+        }
+        
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .link-card:hover::before {
+            left: 100%;
+        }
+        
+        .link-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: shimmer 3s infinite linear;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .link-card:hover::after {
+            opacity: 1;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px color-mix(in srgb, var(--primary-color) 50%, transparent), 
+                         0 0 40px rgba(255, 255, 255, 0.3),
+                         0 0 60px color-mix(in srgb, var(--secondary-color) 20%, transparent);
+            animation: twinkle 3s infinite;
+        }
+        
+        /* Seasonal Tree */
+        .season-tree-container {
+            position: relative;
+            width: 120px;
+            height: 150px;
+            margin: 0 auto 30px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @media (max-width: 640px) {
+            .season-tree-container {
+                width: 80px;
+                height: 100px;
+            }
+        }
+        
+        .tree-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 50px solid var(--tree-color);
+            transition: border-color 1s ease;
+        }
+        
+        .tree-layer-1 {
+            bottom: 30px;
+            border-left-width: 40px;
+            border-right-width: 40px;
+            border-bottom-width: 60px;
+            border-bottom-color: var(--tree-color);
+        }
+        
+        .tree-layer-2 {
+            bottom: 60px;
+            border-left-width: 35px;
+            border-right-width: 35px;
+            border-bottom-width: 50px;
+            border-bottom-color: var(--tree-color-2);
+        }
+        
+        .tree-layer-3 {
+            bottom: 90px;
+            border-left-width: 30px;
+            border-right-width: 30px;
+            border-bottom-width: 40px;
+            border-bottom-color: var(--tree-color-3);
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: #8B4513;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tree-star {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 2s infinite, bounce 3s infinite;
+            z-index: 10;
+            box-shadow: 0 0 20px #FFD700;
+        }
+        
+        /* Season-specific tree topper */
+        .season-winter .tree-star { display: block; }
+        .season-spring .tree-topper { 
+            display: block; 
+            background: #ec4899;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            width: 25px;
+            height: 25px;
+        }
+        .season-summer .tree-topper { 
+            display: block; 
+            background: #f59e0b;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+        }
+        .season-autumn .tree-topper { 
+            display: block; 
+            background: #ea580c;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            width: 25px;
+            height: 25px;
+        }
+        
+        .ornament {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+            z-index: 5;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        .season-particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+        
+        .snowflake { background: var(--snowflake-color); }
+        .blossom { background: #ec4899; }
+        .sunbeam { background: linear-gradient(45deg, #fbbf24, #f59e0b); }
+        .leaf { 
+            background: #ea580c; 
+            border-radius: 50% 0 50% 0;
+            transform: rotate(45deg);
+        }
+        
+        .animated-title {
+            background: var(--header-gradient);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+            transition: background 1.5s ease;
+        }
+        
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+            border-radius: 12px;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+        }
+        
+        /* Season switcher */
+        .season-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 40;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 15px;
+            display: flex;
+            gap: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .season-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+        }
+        
+        .season-btn:hover {
+            transform: scale(1.1);
+            border-color: currentColor;
+        }
+        
+        .season-btn.active {
+            transform: scale(1.2);
+            border-color: currentColor;
+            box-shadow: 0 0 15px currentColor;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .link-card {
+                min-height: 100px;
+                padding: 1rem !important;
+            }
+            
+            .link-card .text-2xl {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .grid-cols-1 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .text-3xl {
+                font-size: 2rem;
+            }
+            
+            .text-5xl {
+                font-size: 2.5rem;
+            }
+            
+            .text-6xl {
+                font-size: 3rem;
+            }
+            
+            .px-4 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .gap-4 {
+                gap: 1rem;
+            }
+            
+            .mt-16 {
+                margin-top: 3rem;
+            }
+            
+            .py-8 {
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+            
+            .py-16 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+            
+            .tree-layer {
+                border-left-width: 20px !important;
+                border-right-width: 20px !important;
+                border-bottom-width: 35px !important;
+            }
+            
+            .tree-layer-1 {
+                border-left-width: 25px !important;
+                border-right-width: 25px !important;
+                border-bottom-width: 40px !important;
+            }
+            
+            .tree-layer-2 {
+                border-left-width: 22px !important;
+                border-right-width: 22px !important;
+                border-bottom-width: 35px !important;
+            }
+            
+            .tree-layer-3 {
+                border-left-width: 18px !important;
+                border-right-width: 18px !important;
+                border-bottom-width: 30px !important;
+            }
+            
+            .tree-trunk {
+                width: 12px;
+                height: 20px;
+            }
+            
+            .tree-star, .tree-topper {
+                width: 20px;
+                height: 20px;
+                top: -15px;
+            }
+            
+            .ornament {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .season-switcher {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            
+            .season-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .link-card:hover {
+                transform: none;
+            }
+            
+            .link-card:active {
+                transform: translateY(-5px) scale(1.02);
+                animation: ripple 0.6s linear;
+            }
+        }
+        
+        /* Smooth scrolling for mobile */
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        /* Better touch targets */
+        a, button {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        .link-card {
+            touch-action: manipulation;
+        }
+        
+        /* Animation delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-800 { animation-delay: 800ms; }
+        .delay-900 { animation-delay: 900ms; }
+        .delay-1000 { animation-delay: 1000ms; }
+        .delay-1100 { animation-delay: 1100ms; }
+        .delay-1200 { animation-delay: 1200ms; }
+        
+        /* Animation durations */
+        .duration-500 { animation-duration: 500ms; }
+        .duration-1000 { animation-duration: 1000ms; }
+        .duration-1500 { animation-duration: 1500ms; }
+        .duration-2000 { animation-duration: 2000ms; }
+    </style>
+</head>
+<body class="animated-bg text-white font-sans w-full">
+    <!-- Season Switcher -->
+    <div class="season-switcher fade-in duration-1000">
+        <div class="season-btn" data-season="winter" title="Winter/Christmas">🎄</div>
+        <div class="season-btn" data-season="spring" title="Spring">🌸</div>
+        <div class="season-btn" data-season="summer" title="Summer">☀️</div>
+        <div class="season-btn" data-season="autumn" title="Autumn">🍂</div>
+    </div>
+    
+    <!-- Seasonal Particles -->
+    <div id="particles" class="fixed top-0 left-0 w-full h-full pointer-events-none z-10"></div>
+    
+    <!-- Animated Background Elements -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-5">
+        <div class="absolute top-1/4 left-10 w-4 h-4 rounded-full animate-pulse seasonal-dot-1"></div>
+        <div class="absolute top-1/3 right-20 w-6 h-6 rounded-full animate-pulse delay-700 seasonal-dot-2"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-5 h-5 rounded-full animate-pulse delay-300 seasonal-dot-3"></div>
+        <div class="absolute top-3/4 right-1/3 w-7 h-7 rounded-full animate-pulse delay-900 seasonal-dot-4"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8 md:py-16 relative z-20 w-full">
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-16 fade-in-up duration-1000">
+            <div class="season-tree-container">
+                <div class="tree-layer tree-layer-1"></div>
+                <div class="tree-layer tree-layer-2"></div>
+                <div class="tree-layer tree-layer-3"></div>
+                <div class="tree-trunk"></div>
+                <div class="tree-star"></div>
+                <div class="tree-topper" style="display: none;"></div>
+                <!-- Ornaments will be added here by JavaScript -->
+            </div>
+            
+            <h1 id="season-title" class="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 animated-title">
+                🎄 Seasonal Projects 🎄
+            </h1>
+            <p class="text-base md:text-xl lg:text-2xl seasonal-subtitle mb-2 slide-in-left duration-1000">
+                Made with <span id="season-spirit" class="font-bold glow-text">Holiday Spirit</span>
+            </p>
+            <p class="text-sm md:text-lg text-gray-300 mb-4 slide-in-right duration-1000">
+                by <span class="seasonal-name font-semibold">Riste</span> aka 
+                <span class="seasonal-alias font-semibold glow-text">ExploitZ3r0</span>
+            </p>
+            <div id="season-divider" class="w-16 md:w-24 h-1 mx-auto rounded-full mb-4 fade-in-up delay-500 duration-1500"></div>
+            
+            <p id="season-description" class="text-xs md:text-sm text-gray-400 max-w-2xl mx-auto px-4 fade-in delay-800">
+                Scroll down to explore all the seasonal URL shorteners! 
+                <span class="inline-block animate-bounce">↓</span>
+            </p>
+        </header>
+
+        <!-- Links Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-6 max-w-7xl mx-auto">
+            <!-- Link 1: DIR Base44 (previously link 2) -->
+            <a href="https://dir.base44.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-200 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce seasonal-icon-1">🎁</div>
+                    <p class="font-medium text-white text-sm md:text-base">DIR Base44</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-1">Festive Version</p>
+                </div>
+            </a>
+
+            <!-- Link 2: X0X Base44 (previously link 3) -->
+            <a href="https://x0x.base44.app/Home" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-250 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-100 seasonal-icon-2">❄️</div>
+                    <p class="font-medium text-white text-sm md:text-base">X0X Base44</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-2">Snowy Theme</p>
+                </div>
+            </a>
+
+            <!-- Link 3: BIN Base44 (previously link 4) -->
+            <a href="https://bin.base44.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-300 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-200 seasonal-icon-3">🎄</div>
+                    <p class="font-medium text-white text-sm md:text-base">BIN Base44</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-3">Holiday Style</p>
+                </div>
+            </a>
+
+            <!-- Link 4: Friendly Octo Adventure (previously link 5) -->
+            <a href="https://trejduu32-code.github.io/friendly-octo-adventure/i" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-350 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-300 seasonal-icon-4">🦌</div>
+                    <p class="font-medium text-white text-sm md:text-base">Friendly Octo Adventure</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-4">Reindeer Ready</p>
+                </div>
+            </a>
+
+            <!-- Link 5: WW GitHub (previously link 6) -->
+            <a href="https://trejduu32-code.github.io/ww/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-400 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-400 seasonal-icon-5">🌟</div>
+                    <p class="font-medium text-white text-sm md:text-base">WW GitHub</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-5">Star Shining</p>
+                </div>
+            </a>
+
+            <!-- Link 6: URL GPT Base44 (previously link 8) -->
+            <a href="https://urlgpt.base44.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-450 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-500 seasonal-icon-6">🤖</div>
+                    <p class="font-medium text-white text-sm md:text-base">URL GPT Base44</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-6">AI Santa</p>
+                </div>
+            </a>
+
+            <!-- Link 7: X0X Lovable (previously link 9) -->
+            <a href="https://x0x.lovable.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-500 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-600 seasonal-icon-7">❤️</div>
+                    <p class="font-medium text-white text-sm md:text-base">X0X Lovable</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-7">With Love</p>
+                </div>
+            </a>
+
+            <!-- Link 8: URL AI Vercel (previously link 10) -->
+            <a href="https://urlai.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-550 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-700 seasonal-icon-8">🎅</div>
+                    <p class="font-medium text-white text-sm md:text-base">URL AI Vercel</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-8">Santa Approved</p>
+                </div>
+            </a>
+
+            <!-- Link 9: URL GPT Vercel (previously link 11) -->
+            <a href="https://urlgpt.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-600 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-800 seasonal-icon-9">🎄</div>
+                    <p class="font-medium text-white text-sm md:text-base">URL GPT Vercel</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-9">Tree Topper</p>
+                </div>
+            </a>
+
+            <!-- Link 10: Effective Journey (previously link 12) -->
+            <a href="https://trejduu32-code.github.io/effective-journey/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-650 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-900 seasonal-icon-10">🛷</div>
+                    <p class="font-medium text-white text-sm md:text-base">Effective Journey</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-10">Sleigh Ride</p>
+                </div>
+            </a>
+
+            <!-- Link 11: 111 Base44 (previously link 13) -->
+            <a href="https://111.base44.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-700 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-1000 seasonal-icon-11">🎯</div>
+                    <p class="font-medium text-white text-sm md:text-base">111 Base44</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-11">Target Practice</p>
+                </div>
+            </a>
+
+            <!-- Link 12: Cry11 Created (previously link 14) -->
+            <a href="https://cry11.created.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-750 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-1100 seasonal-icon-12">🎊</div>
+                    <p class="font-medium text-white text-sm md:text-base">Cry11 Created</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-12">Party Time</p>
+                </div>
+            </a>
+
+            <!-- Link 13: IDK GitHub (previously link 15) -->
+            <a href="https://trejduu32-code.github.io/idk/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-800 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-1200 seasonal-icon-13">🎁</div>
+                    <p class="font-medium text-white text-sm md:text-base">IDK GitHub</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-13">Mystery Gift</p>
+                </div>
+            </a>
+
+            <!-- Link 14: ExploitZ3r0 Vercel (previously link 16) -->
+            <a href="https://exploitz3r0.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-850 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce seasonal-icon-14">⭐</div>
+                    <p class="font-medium text-white text-sm md:text-base">ExploitZ3r0 Vercel</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-14">Shining Bright</p>
+                </div>
+            </a>
+
+            <!-- Link 15: X0R Lovable (previously link 17) -->
+            <a href="https://x0r.lovable.app/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-900 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-100 seasonal-icon-15">☃️</div>
+                    <p class="font-medium text-white text-sm md:text-base">X0R Lovable</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-15">Snowman Fun</p>
+                </div>
+            </a>
+
+            <!-- Link 16: Games GitHub (previously link 18) -->
+            <a href="https://trejduu32-code.github.io/games/" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-950 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-200 seasonal-icon-16">🎮</div>
+                    <p class="font-medium text-white text-sm md:text-base">Games GitHub</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-16">Holiday Games</p>
+                </div>
+            </a>
+
+            <!-- Link 17: URL Shortener GitHub (previously link 19) -->
+            <a href="https://github.com/trejduu32-code/url-shortener" target="_blank" rel="noopener noreferrer" 
+               class="link-card fade-in-up delay-1000 duration-1000 backdrop-blur-sm rounded-xl p-4 md:p-6 text-center group relative">
+                <div class="pulse-ring"></div>
+                <div class="text-white group-hover:text-seasonal-hover transition-colors w-full relative z-10">
+                    <div class="text-2xl md:text-3xl mb-2 md:mb-3 animate-bounce delay-300 seasonal-icon-17">⚡</div>
+                    <p class="font-medium text-white text-sm md:text-base">URL Shortener</p>
+                    <p class="text-xs text-gray-300 mt-1 md:mt-2 seasonal-tag-17">GitHub Repository</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Back to Top Button (Mobile Only) -->
+        <button id="backToTop" class="fixed bottom-6 right-6 text-white p-3 rounded-full shadow-lg z-30 opacity-0 transition-opacity duration-300 hover:scale-110 transform hover:rotate-180 transition-transform duration-300 md:hidden seasonal-back-to-top" aria-label="Back to top">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+        </button>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 md:mt-16 fade-in-up delay-1200 duration-1000">
+            <p id="season-footer" class="text-gray-300 text-xs md:text-sm lg:text-base">
+                🎅 Built with Holiday Spirit | 🎄 Christmas Edition | All Rights Reserved © 2025
+            </p>
+            <div class="flex justify-center space-x-2 md:space-x-4 mt-3 md:mt-4">
+                <div class="seasonal-dot w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse" style="animation-duration: 1s;"></div>
+                <div class="seasonal-dot w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse" style="animation-duration: 1.2s; animation-delay: 0.2s;"></div>
+                <div class="seasonal-dot w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse" style="animation-duration: 1.4s; animation-delay: 0.4s;"></div>
+                <div class="seasonal-dot w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse" style="animation-duration: 1.6s; animation-delay: 0.6s;"></div>
+                <div class="seasonal-dot w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse" style="animation-duration: 1.8s; animation-delay: 0.8s;"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Season configuration
+        const seasons = {
+            winter: {
+                name: "Winter",
+                spirit: "Holiday Spirit",
+                colors: ["#dc2626", "#16a34a"],
+                description: "Scroll down to explore all the festive URL shorteners!",
+                footer: "🎅 Built with Holiday Spirit | 🎄 Christmas Edition | All Rights Reserved © 2025",
+                particleType: "snowflake",
+                particleAnimation: "snow",
+                icons: ["🎄", "🎁", "❄️", "🎄", "🦌", "🌟", "🔔", "🤖", "❤️", "🎅", "🎄", "🛷", "🎯", "🎊", "🎁", "⭐", "☃️", "🎮", "⚡"],
+                tags: ["Christmas Edition", "Festive Version", "Snowy Theme", "Holiday Style", "Reindeer Ready", "Star Shining", "Jingle Bells", "AI Santa", "With Love", "Santa Approved", "Tree Topper", "Sleigh Ride", "Target Practice", "Party Time", "Mystery Gift", "Shining Bright", "Snowman Fun", "Holiday Games", "GitHub Repository"]
+            },
+            spring: {
+                name: "Spring",
+                spirit: "Fresh Energy",
+                colors: ["#ec4899", "#22d3ee"],
+                description: "Scroll down to explore all the blossoming URL shorteners!",
+                footer: "🌸 Built with Spring Energy | 🌸 Blossom Edition | All Rights Reserved © 2025",
+                particleType: "blossom",
+                particleAnimation: "blossom",
+                icons: ["🌸", "🌷", "🌱", "🐰", "🦋", "🌈", "🌦️", "🌼", "💐", "🍃", "🐣", "☔", "🌺", "🪷", "🐝", "🪴", "🌹", "🌿", "⚡"],
+                tags: ["Spring Edition", "Bloom Version", "Rain Theme", "Flower Style", "Bunny Ready", "Rainbow Shining", "April Showers", "AI Bloom", "With Love", "Spring Approved", "Blossom Topper", "Garden Ride", "Target Practice", "Flower Time", "Mystery Seed", "Shining Bright", "Butterfly Fun", "Spring Games", "GitHub Repository"]
+            },
+            summer: {
+                name: "Summer",
+                spirit: "Sunny Vibes",
+                colors: ["#f59e0b", "#3b82f6"],
+                description: "Scroll down to explore all the sunny URL shorteners!",
+                footer: "☀️ Built with Summer Vibes | 🏖️ Beach Edition | All Rights Reserved © 2025",
+                particleType: "sunbeam",
+                particleAnimation: "sunbeam",
+                icons: ["☀️", "🏖️", "🌊", "🕶️", "🍦", "🍉", "🏄", "🌴", "🐚", "⛱️", "🦀", "🌞", "🏊", "🍹", "🦩", "🌺", "🏝️", "🎣", "⚡"],
+                tags: ["Summer Edition", "Beach Version", "Ocean Theme", "Sunny Style", "Surf Ready", "Sun Shining", "Wave Bells", "AI Summer", "With Love", "Beach Approved", "Palm Topper", "Surf Ride", "Target Practice", "Pool Time", "Mystery Shell", "Shining Bright", "Sandcastle Fun", "Summer Games", "GitHub Repository"]
+            },
+            autumn: {
+                name: "Autumn",
+                spirit: "Cozy Warmth",
+                colors: ["#ea580c", "#ca8a04"],
+                description: "Scroll down to explore all the cozy URL shorteners!",
+                footer: "🍂 Built with Autumn Warmth | 🍁 Fall Edition | All Rights Reserved © 2025",
+                particleType: "leaf",
+                particleAnimation: "leaf-fall",
+                icons: ["🍂", "🍁", "🌰", "🦔", "☕", "🎃", "🕯️", "🌧️", "🍎", "🥧", "🦉", "🧣", "🌻", "🍄", "🌾", "🪵", "🔥", "🎮", "⚡"],
+                tags: ["Autumn Edition", "Fall Version", "Cozy Theme", "Harvest Style", "Hedgehog Ready", "Leaf Shining", "Pumpkin Spice", "AI Autumn", "With Love", "Harvest Approved", "Acorn Topper", "Hayride", "Target Practice", "Cider Time", "Mystery Nut", "Shining Bright", "Bonfire Fun", "Fall Games", "GitHub Repository"]
+            }
+        };
+
+        // Detect current season based on month
+        function detectSeason() {
+            const now = new Date();
+            const month = now.getMonth() + 1; // 1-12
+            
+            // Northern Hemisphere seasons
+            if (month >= 12 || month <= 2) return "winter"; // Dec-Feb
+            if (month >= 3 && month <= 5) return "spring";  // Mar-May
+            if (month >= 6 && month <= 8) return "summer";  // Jun-Aug
+            return "autumn"; // Sep-Nov
+        }
+
+        // Apply season theme
+        function applySeason(seasonName) {
+            const season = seasons[seasonName];
+            
+            // Set CSS class on body
+            document.body.className = document.body.className.replace(/season-\w+/g, '');
+            document.body.classList.add(`season-${seasonName}`);
+            
+            // Update title and text
+            const title = document.getElementById('season-title');
+            title.innerHTML = `${season.icons[0]} ${season.name} Projects ${season.icons[0]}`;
+            
+            document.getElementById('season-spirit').textContent = season.spirit;
+            document.getElementById('season-spirit').style.color = season.colors[1];
+            
+            document.querySelector('.seasonal-name').style.color = season.colors[1];
+            document.querySelector('.seasonal-alias').style.color = season.colors[0];
+            
+            // Update divider
+            const divider = document.getElementById('season-divider');
+            divider.style.background = `linear-gradient(to right, ${season.colors[0]}, ${season.colors[1]})`;
+            
+            // Update description
+            document.getElementById('season-description').textContent = season.description;
+            
+            // Update footer
+            document.getElementById('season-footer').textContent = season.footer;
+            
+            // Update back to top button
+            const backToTop = document.getElementById('backToTop');
+            backToTop.style.background = `linear-gradient(to right, ${season.colors[0]}, ${season.colors[1]})`;
+            
+            // Update seasonal dots
+            document.querySelectorAll('.seasonal-dot').forEach((dot, index) => {
+                dot.style.background = [season.colors[0], season.colors[1], season.colors[0], season.colors[1], season.colors[0]][index];
+            });
+            
+            // Update background dots
+            document.querySelectorAll('.seasonal-dot-1').forEach(dot => dot.style.background = season.colors[0]);
+            document.querySelectorAll('.seasonal-dot-2').forEach(dot => dot.style.background = season.colors[1]);
+            document.querySelectorAll('.seasonal-dot-3').forEach(dot => dot.style.background = season.colors[0]);
+            document.querySelectorAll('.seasonal-dot-4').forEach(dot => dot.style.background = season.colors[1]);
+            
+            // Update link card icons and tags
+            document.querySelectorAll('.seasonal-icon-1').forEach((icon, index) => {
+                if (icon && season.icons[index]) icon.textContent = season.icons[index];
+            });
+            
+            document.querySelectorAll('.seasonal-tag-1').forEach((tag, index) => {
+                if (tag && season.tags[index]) tag.textContent = season.tags[index];
+            });
+            
+            // Update tree topper visibility
+            const treeStar = document.querySelector('.tree-star');
+            const treeTopper = document.querySelector('.tree-topper');
+            
+            if (seasonName === 'winter') {
+                treeStar.style.display = 'block';
+                treeTopper.style.display = 'none';
+            } else {
+                treeStar.style.display = 'none';
+                treeTopper.style.display = 'block';
+            }
+            
+            // Clear and recreate particles
+            createSeasonParticles(seasonName);
+            
+            // Update ornaments
+            createOrnaments(seasonName);
+            
+            // Update active season button
+            document.querySelectorAll('.season-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.season === seasonName) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Store selected season in localStorage
+            localStorage.setItem('selectedSeason', seasonName);
+        }
+
+        // Create season-specific particles
+        function createSeasonParticles(seasonName) {
+            const particlesContainer = document.getElementById('particles');
+            const season = seasons[seasonName];
+            
+            particlesContainer.innerHTML = '';
+            const particleCount = window.innerWidth < 768 ? 30 : 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = `season-particle ${season.particleType}`;
+                
+                // Random size
+                const size = Math.random() * 6 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}vw`;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 5;
+                particle.style.animation = `${season.particleAnimation} ${duration}s linear infinite`;
+                
+                // Random delay
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create ornaments for tree
+        function createOrnaments(seasonName) {
+            const treeContainer = document.querySelector('.season-tree-container');
+            if (!treeContainer) return;
+            
+            // Remove existing ornaments
+            document.querySelectorAll('.ornament').forEach(ornament => ornament.remove());
+            
+            const season = seasons[seasonName];
+            const colors = season.icons.map(icon => {
+                // Generate colors based on season
+                switch(seasonName) {
+                    case 'winter': return ['#FF0000', '#FFD700', '#0000FF', '#00FF00', '#FF00FF', '#00FFFF'][Math.floor(Math.random() * 6)];
+                    case 'spring': return ['#ec4899', '#fbbf24', '#22d3ee', '#84cc16', '#a855f7', '#f97316'][Math.floor(Math.random() * 6)];
+                    case 'summer': return ['#f59e0b', '#3b82f6', '#ef4444', '#10b981', '#8b5cf6', '#f97316'][Math.floor(Math.random() * 6)];
+                    case 'autumn': return ['#ea580c', '#ca8a04', '#dc2626', '#92400e', '#a16207', '#b45309'][Math.floor(Math.random() * 6)];
+                }
+            });
+            
+            // Create ornaments at specific positions
+            const ornamentPositions = [
+                // Layer 3 ornaments (top)
+                { top: '25%', left: '50%', size: '10px', delay: '0s' },
+                { top: '30%', left: '30%', size: '9px', delay: '0.5s' },
+                { top: '30%', left: '70%', size: '9px', delay: '1s' },
+                
+                // Layer 2 ornaments (middle)
+                { top: '45%', left: '25%', size: '11px', delay: '1.5s' },
+                { top: '45%', left: '75%', size: '11px', delay: '0.2s' },
+                { top: '50%', left: '50%', size: '12px', delay: '0.8s' },
+                
+                // Layer 1 ornaments (bottom)
+                { top: '65%', left: '20%', size: '13px', delay: '1.2s' },
+                { top: '65%', left: '80%', size: '13px', delay: '0.6s' },
+                { top: '70%', left: '40%', size: '10px', delay: '1.8s' },
+                { top: '70%', left: '60%', size: '10px', delay: '0.4s' },
+            ];
+            
+            ornamentPositions.forEach((pos, index) => {
+                const ornament = document.createElement('div');
+                ornament.className = 'ornament';
+                ornament.style.top = pos.top;
+                ornament.style.left = pos.left;
+                ornament.style.width = pos.size;
+                ornament.style.height = pos.size;
+                ornament.style.background = colors[index % colors.length];
+                ornament.style.animationDelay = pos.delay;
+                ornament.style.transform = 'translate(-50%, -50%)';
+                
+                treeContainer.appendChild(ornament);
+            });
+        }
+
+        // Back to top button functionality
+        function setupBackToTop() {
+            const backToTopBtn = document.getElementById('backToTop');
+            if (!backToTopBtn) return;
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.style.opacity = '1';
+                } else {
+                    backToTopBtn.style.opacity = '0';
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Add scroll animations to elements
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up, .fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Add hover effects to cards
+        function setupCardHoverEffects() {
+            const cards = document.querySelectorAll('.link-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const icon = card.querySelector('.text-2xl, .text-3xl');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.3) rotate(10deg)';
+                        icon.style.transition = 'transform 0.3s ease';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    const icon = card.querySelector('.text-2xl, .text-3xl');
+                    if (icon) {
+                        icon.style.transform = '';
+                    }
+                });
+                
+                // Touch feedback for mobile
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Adjust particle count on resize
+        function handleResize() {
+            const currentSeason = document.body.className.match(/season-(\w+)/);
+            if (currentSeason) {
+                createSeasonParticles(currentSeason[1]);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved season preference or detect current season
+            const savedSeason = localStorage.getItem('selectedSeason');
+            const currentSeason = savedSeason || detectSeason();
+            
+            // Apply initial season
+            applySeason(currentSeason);
+            
+            // Setup season switcher buttons
+            document.querySelectorAll('.season-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const season = this.dataset.season;
+                    applySeason(season);
+                });
+            });
+            
+            setupBackToTop();
+            setupScrollAnimations();
+            setupCardHoverEffects();
+            
+            // Add a gentle fade-in to the whole page
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Add click ripple effect
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.link-card')) {
+                    const card = e.target.closest('.link-card');
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.background = 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.style.width = '100px';
+                    ripple.style.height = '100px';
+                    ripple.style.zIndex = '1';
+                    
+                    card.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                }
+            });
+        });
+        
+        // Handle window resize
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(handleResize, 250);
+        });
+    </script>
+</body>
+</html>
